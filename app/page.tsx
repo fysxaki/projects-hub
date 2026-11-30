@@ -19,7 +19,9 @@ export default function Home() {
           </div>
 
           <div className="grid gap-5 sm:grid-cols-2">
-            {tools.map((t) => (
+            {tools
+              .filter((t) => !t.private)
+              .map((t) => (
               <ToolCard key={t.slug} tool={t} />
             ))}
           </div>
