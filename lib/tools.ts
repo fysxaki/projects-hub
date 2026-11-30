@@ -5,7 +5,7 @@ export interface Tool {
   href: string;
   icon: string;
   accent: string;
-  // 私人页：不进 sitemap、首页不展示卡片，页面自身 noindex + 密码保护
+  // 私人页：不进 sitemap，首页只对登录过的浏览器展示卡片，页面自身 noindex + 密码保护
   private?: boolean;
 }
 
@@ -18,7 +18,7 @@ export const tools: Tool[] = [
     icon: "✓",
     accent: "from-violet-500 to-fuchsia-500",
   },
-  // 加拿大法语 EE（/tools/canada-ee）是专题下的一条路线，不单独登记
+  // 加拿大法语 EE 在跑路专题页的「加拿大 EE」标签里，不单独登记
   {
     slug: "escape",
     name: "跑路专题",

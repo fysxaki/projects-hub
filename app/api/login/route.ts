@@ -6,6 +6,12 @@ import {
   makeToken,
   verifyPassword,
 } from "@/lib/todo-auth";
+import {
+  clientIp,
+  lockedSeconds,
+  recordFailure,
+  recordSuccess,
+} from "@/lib/login-limit";
 
 export const dynamic = "force-dynamic";
 
@@ -18,6 +24,16 @@ export async function GET() {
 }
 
 export async function POST(request: Request) {
+  const ip = clientIp(request);
+  // 锁定期间连正确密码也不验，否则锁了等于没锁
+  const wait = lockedSeconds(ip);
+  if (wait > 0) {
+    return NextResponse.json(
+      { error: "too-many-attempts", retryAfter: wait },
+      { status: 429, headers: { "Retry-After": String(wait) } },
+    );
+  }
+
   let body: unknown;
   try {
     body = await request.json();
@@ -27,8 +43,10 @@ export async function POST(request: Request) {
 
   const password = (body as { password?: unknown })?.password;
   if (typeof password !== "string" || !verifyPassword(password)) {
+    recordFailure(ip);
     return NextResponse.json({ error: "wrong-password" }, { status: 401 });
   }
+  recordSuccess(ip);
 
   const res = NextResponse.json({ ok: true });
   res.cookies.set(AUTH_COOKIE, makeToken(), {

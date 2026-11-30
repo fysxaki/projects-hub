@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { loginErrorText } from "@/lib/login-error";
 
 interface Todo {
   id: string;
@@ -218,7 +219,7 @@ export default function TodoList() {
         body: JSON.stringify({ password: pwd }),
       });
       if (!res.ok) {
-        setLoginError("密码不对");
+        setLoginError(loginErrorText(res));
         return;
       }
       setPassword("");

@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { loginErrorText } from "@/lib/login-error";
 
 // 复用 /api/login（与今日任务同一个密码 / cookie），登录后刷新服务端组件
 export default function PasswordGate({ title }: { title: string }) {
@@ -21,7 +22,7 @@ export default function PasswordGate({ title }: { title: string }) {
         body: JSON.stringify({ password }),
       });
       if (!res.ok) {
-        setError(res.status === 401 ? "密码不对" : "登录失败，稍后再试");
+        setError(loginErrorText(res));
         return;
       }
       router.refresh();

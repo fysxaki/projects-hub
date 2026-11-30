@@ -2,9 +2,13 @@ import Hero from "@/components/Hero";
 import ProjectCard from "@/components/ProjectCard";
 import ToolCard from "@/components/ToolCard";
 import { projects } from "@/lib/projects";
+import { getPrivateAccess } from "@/lib/private-access";
 import { tools } from "@/lib/tools";
 
-export default function Home() {
+export default async function Home() {
+  // 私人工具只给登录过的浏览器显示入口；没登录的人看到的首页和以前一样
+  const showPrivate = (await getPrivateAccess()) === "ok";
+
   return (
     <main className="flex-1">
       <Hero />
@@ -20,10 +24,10 @@ export default function Home() {
 
           <div className="grid gap-5 sm:grid-cols-2">
             {tools
-              .filter((t) => !t.private)
+              .filter((t) => showPrivate || !t.private)
               .map((t) => (
-              <ToolCard key={t.slug} tool={t} />
-            ))}
+                <ToolCard key={t.slug} tool={t} />
+              ))}
           </div>
         </div>
       </section>

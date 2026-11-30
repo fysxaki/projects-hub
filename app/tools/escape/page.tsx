@@ -10,6 +10,14 @@ import {
   excluded,
   routes,
 } from "@/private/escape-data";
+import {
+  cutoffRange,
+  pageSubtitle,
+  phases,
+  reminders,
+  scenarioPremise,
+  scenarios,
+} from "@/private/canada-ee";
 import { getEEDraws } from "@/lib/escape/ee-draws";
 import { listOverrides, listUpdates } from "@/lib/escape/store";
 import { getPrivateAccess } from "@/lib/private-access";
@@ -74,6 +82,14 @@ async function Content() {
       updates={updates}
       draws={draws}
       excluded={excluded}
+      ee={{
+        subtitle: pageSubtitle,
+        phases,
+        scenarios,
+        cutoffRange,
+        reminders,
+        premise: scenarioPremise,
+      }}
     />
   );
 }
