@@ -11,6 +11,8 @@ cd "$APP_DIR"
 
 echo "📥 拉取最新代码..."
 git pull
+# 私人数据在私有子模块 private/，服务器需要有读这个私有仓库的权限（部署密钥）
+git submodule update --init
 
 echo "📦 安装依赖（生产模式）..."
 pnpm install --frozen-lockfile

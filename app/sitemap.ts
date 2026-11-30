@@ -9,11 +9,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 1,
     },
-    ...tools.map((tool) => ({
-      url: `https://fysxq.lat${tool.href}`,
-      lastModified: new Date(),
-      changeFrequency: "monthly" as const,
-      priority: 0.6,
-    })),
+    ...tools
+      .filter((tool) => !tool.private)
+      .map((tool) => ({
+        url: `https://fysxq.lat${tool.href}`,
+        lastModified: new Date(),
+        changeFrequency: "monthly" as const,
+        priority: 0.6,
+      })),
   ];
 }
