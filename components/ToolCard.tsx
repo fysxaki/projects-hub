@@ -19,7 +19,14 @@ export default function ToolCard({ tool }: { tool: Tool }) {
       </div>
 
       <div className="min-w-0 flex-1">
-        <h3 className="text-lg font-semibold tracking-tight">{tool.name}</h3>
+        <h3 className="flex items-center gap-2 text-lg font-semibold tracking-tight">
+          {tool.name}
+          {tool.private && (
+            <span className="rounded-full border border-white/15 px-2 py-0.5 text-xs font-normal text-zinc-400">
+              🔒 私人
+            </span>
+          )}
+        </h3>
         <p className="mt-1 truncate text-sm text-zinc-400">{tool.tagline}</p>
       </div>
 
