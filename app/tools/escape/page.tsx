@@ -17,6 +17,7 @@ import {
   reminders,
   scenarioPremise,
   scenarios,
+  sprint,
 } from "@/private/canada-ee";
 import { getEEDraws } from "@/lib/escape/ee-draws";
 import { listOverrides, listUpdates } from "@/lib/escape/store";
@@ -89,6 +90,7 @@ async function Content() {
         cutoffRange,
         reminders,
         premise: scenarioPremise,
+        sprint,
       }}
     />
   );

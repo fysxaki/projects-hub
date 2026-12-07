@@ -1,6 +1,7 @@
 "use client";
 
 import CanadaEETracker from "@/components/CanadaEETracker";
+import SprintTasks from "@/components/SprintTasks";
 import EscapePlan from "@/components/EscapePlan";
 import { useRouter } from "next/navigation";
 import { Fragment, useEffect, useState } from "react";
@@ -12,7 +13,7 @@ import type {
   baseline as Baseline,
   plan as Plan,
 } from "@/private/escape-data";
-import type { EEPhase, ScoreScenario } from "@/private/canada-ee";
+import type { EEPhase, ScoreScenario, Sprint } from "@/private/canada-ee";
 import type { EEDraws } from "@/lib/escape/ee-draws";
 import type { EscapeUpdate, Impact } from "@/lib/escape/store";
 
@@ -38,6 +39,7 @@ interface Props {
     cutoffRange: { low: number; high: number; safe: number };
     reminders: string[];
     premise: string;
+    sprint: Sprint;
   };
 }
 
@@ -586,6 +588,7 @@ export default function EscapeHub({
         {tab === "canada" && (
           <>
             <p className="text-sm text-zinc-300">{ee.subtitle}</p>
+            <SprintTasks sprint={ee.sprint} />
             {/* 加拿大邀请轮次（官方实时） */}
             <section>
               <h2 className="text-xl font-semibold tracking-tight">
