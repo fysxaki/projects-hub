@@ -42,6 +42,16 @@ function loadCache(): Todo[] {
   }
 }
 
+// 待办里可能有敏感内容（链接、账号线索），一旦确认没登录就清掉本地明文缓存：
+// 退出登录、cookie 过期、或改密码让旧登录失效后，这台设备上不再留副本
+function clearCache() {
+  try {
+    window.localStorage.removeItem(CACHE_KEY);
+  } catch {
+    /* 隐私模式等不可用，忽略 */
+  }
+}
+
 function newId(): string {
   return typeof crypto !== "undefined" && crypto.randomUUID
     ? crypto.randomUUID()
@@ -80,6 +90,8 @@ export default function TodoList() {
     try {
       const res = await fetch("/api/todos", { cache: "no-store" });
       if (res.status === 401) {
+        clearCache();
+        setTodos([]);
         setPhase("locked");
         return;
       }
@@ -109,6 +121,8 @@ export default function TodoList() {
         };
         setAuthRequired(data.required);
         if (data.required && !data.authed) {
+          clearCache();
+          setTodos([]);
           setPhase("locked");
           return;
         }
@@ -139,6 +153,8 @@ export default function TodoList() {
             body: JSON.stringify({ todos: next }),
           });
           if (res.status === 401) {
+            clearCache();
+            setTodos([]);
             setPhase("locked");
             return;
           }
@@ -233,6 +249,7 @@ export default function TodoList() {
   }
 
   async function logout() {
+    clearCache();
     await fetch("/api/login", { method: "DELETE" });
     setTodos([]);
     setPhase("locked");
